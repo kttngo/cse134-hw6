@@ -1,0 +1,35 @@
+---
+// BaseLayout.astro: the page shell every page uses.
+// It holds the <head>, skip link, header, and footer, so each page
+// only has to supply its own main content.
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { url } from "../utils/url.js";
+
+const { title, description = "Katie Ngo: Mathematics-Computer Science student at UC San Diego." } = Astro.props;
+const fullTitle = title ? `${title} | Katie Ngo` : "Katie Ngo | Portfolio";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <title>{fullTitle}</title>
+  <link rel="icon" href={url("images/user-icon.png")}>
+  <link rel="stylesheet" href={url("styles.css")}>
+  <!-- Runs before the page paints so the saved theme applies without a flash -->
+  <script is:inline src={url("theme.js")}></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <Header />
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <Footer />
+</body>
+</html>

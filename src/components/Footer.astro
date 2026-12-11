@@ -1,0 +1,14 @@
+---
+// Footer.astro: shared by every page through BaseLayout.
+// The year is filled in when the site is built.
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <p>&copy; {year} Katie Ngo</p>
+  <ul class="footer-links">
+    <li><a href="mailto:katieeengooo@gmail.com">Email</a></li>
+    <li><a href="https://github.com/kttngo">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/katieengo">LinkedIn</a></li>
+  </ul>
+</footer>

@@ -1,0 +1,72 @@
+---
+// Contact page (built to /contact/)
+// Replaces the three HW4 pages (contact.html, form-no-js.html, form-with-js.html).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../utils/url.js";
+---
+
+<BaseLayout title="Contact" description="Contact Katie Ngo about job or internship opportunities and project collaborations.">
+  <h1>Contact Me</h1>
+  <p>Interested in working together or have a question about my projects? Reach out directly or send a message below.</p>
+
+  <section aria-labelledby="direct-contact">
+    <h2 id="direct-contact">Reach me directly</h2>
+    <ul class="tags">
+      <li><a href="mailto:katieeengooo@gmail.com">katieeengooo@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/katieengo">LinkedIn</a></li>
+      <li><a href="https://github.com/kttngo">GitHub</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="form-heading">
+    <h2 id="form-heading">Send a message</h2>
+
+    <form id="contact-form" class="contact-form" action="https://httpbin.org/post" method="post">
+      <p class="form-instructions">All fields are required. If a field has an error, it gets a red border.</p>
+
+      <div class="form-field">
+        <label for="name">Name <span class="required-marker">(required)</span></label>
+        <p id="name-hint" class="form-hint">1 to 100 characters. Can include accents, apostrophes, and hyphens.</p>
+        <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-hint" required minlength="1" maxlength="100">
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email <span class="required-marker">(required)</span></label>
+        <p id="email-hint" class="form-hint">Use an address where I can reply to you, for example: name@example.com</p>
+        <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint" required>
+      </div>
+
+      <div class="form-field">
+        <label for="comments">Message <span class="required-marker">(required)</span></label>
+        <p id="comments-hint" class="form-hint">10 to 1,000 characters</p>
+        <textarea id="comments" name="comments" rows="6" aria-describedby="comments-hint" required minlength="10" maxlength="1000"></textarea>
+      </div>
+
+      <input type="hidden" name="possible_bot" value="true">
+      <input type="hidden" id="form-errors-field" name="form-errors" value="">
+
+      <div>
+        <button type="submit">Send Message</button>
+      </div>
+
+      <!-- These two areas stay hidden unless form.js runs -->
+      <section id="error-area" class="form-message error-message" aria-labelledby="error-title" hidden>
+        <h3 id="error-title" class="form-message-title">Errors to fix</h3>
+        <div aria-live="polite">
+          <p id="no-errors" class="no-errors">No errors right now.</p>
+          <p id="name-error" class="field-error" hidden></p>
+          <p id="email-error" class="field-error" hidden></p>
+          <p id="comments-error" class="field-error" hidden></p>
+        </div>
+      </section>
+
+      <section id="info-area" class="form-message info-message" aria-labelledby="info-title" data-state="ok" hidden>
+        <h3 id="info-title" class="form-message-title">Message length</h3>
+        <p id="char-count">1,000 of 1,000 characters remaining.</p>
+        <p id="char-warning" class="char-warning" aria-live="polite"></p>
+      </section>
+    </form>
+  </section>
+
+  <script is:inline src={url("form.js")} defer></script>
+</BaseLayout>
