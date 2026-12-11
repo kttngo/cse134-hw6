@@ -186,7 +186,8 @@ nav ul {
   gap: 1.5rem;
 }
 
-.card-grid h2 {
+.card-grid > h2,
+.card-grid > .see-all {
   grid-column: 1 / -1;
 }
 
@@ -197,6 +198,35 @@ project-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 10px;
+}
+
+/* Project cards and detail pages */
+project-card h2,
+project-card h3 {
+  font-size: 1.35rem;
+}
+
+.card-grid project-card {
+  margin-bottom: 0;
+}
+
+.back-link {
+  margin: 1.5rem 0 0;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.project-meta dt {
+  font-weight: bold;
+}
+
+.project-meta dd {
+  margin: 0;
 }
 
 /* No extra gap above the first heading inside a card */
@@ -458,6 +488,136 @@ footer {
   gap: 1rem;
   padding: 0;
   list-style: none;
+}
+
+/* <repo-activity>: recent GitHub activity on project pages */
+repo-activity {
+  --repo-activity-text: var(--color-text);
+  --repo-activity-bg: var(--color-surface);
+  --repo-activity-border: var(--color-border);
+  --repo-activity-muted: var(--color-muted);
+  --repo-activity-accent: var(--color-accent);
+  --repo-activity-on-accent: var(--color-on-accent);
+  --repo-activity-error: var(--color-error);
+  --repo-activity-focus: var(--color-focus);
+
+  display: block;
+  max-width: 40rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--repo-activity-text);
+  background-color: var(--repo-activity-bg);
+  border: 2px solid var(--repo-activity-border);
+  border-radius: 10px;
+}
+
+repo-activity a {
+  color: var(--repo-activity-accent);
+}
+
+repo-activity a:focus-visible,
+repo-activity button:focus-visible {
+  outline: 3px solid var(--repo-activity-focus);
+  outline-offset: 2px;
+}
+
+repo-activity[aria-busy="true"] .repo-commits {
+  opacity: 0.6;
+}
+
+.repo-limit-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.repo-limit-control[hidden] {
+  display: none;
+}
+
+.repo-limit-control label {
+  font-weight: bold;
+}
+
+.repo-limit-control select {
+  padding: 0.35em 0.5em;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.repo-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.repo-summary[hidden] {
+  display: none;
+}
+
+/* Nothing has loaded yet, so the links line starts the card */
+.repo-summary[hidden] ~ .repo-links {
+  margin-top: 0;
+}
+
+.repo-summary dt {
+  font-weight: bold;
+}
+
+.repo-summary dd {
+  margin: 0;
+}
+
+.repo-commits-heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.repo-commits {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.repo-commits li {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.repo-commit-meta {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--repo-activity-muted);
+}
+
+.repo-controls button {
+  color: var(--repo-activity-on-accent);
+  background-color: var(--repo-activity-accent);
+}
+
+.repo-controls button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.repo-status {
+  margin: 0.75rem 0 0;
+  font-weight: bold;
+}
+
+.repo-status[data-state="loading"]::before {
+  content: "\23F3  " / "";
+}
+
+.repo-status[data-state="error"] {
+  color: var(--repo-activity-error);
+}
+
+.repo-status[data-state="error"]::before {
+  content: "\2716  " / "";
 }
 
 /* Pokemon card */

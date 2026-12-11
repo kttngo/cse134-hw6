@@ -1,0 +1,27 @@
+---
+// RepoActivity.astro: "Recent activity on GitHub" section for a project page
+import { url } from "../utils/url.js";
+
+const { repoUrl, title } = Astro.props;
+const repoName = new URL(repoUrl).pathname.replace(/^\/|\/$/g, "");
+---
+
+<section class="repo-activity-section" aria-labelledby="activity-heading">
+  <h2 id="activity-heading">Recent activity on GitHub</h2>
+  <p>See what's been worked on in the {title} code most recently, loaded live from GitHub.</p>
+
+  <p id="commit-limit-control" class="repo-limit-control" hidden>
+    <label for="commit-limit">Commits to show</label>
+    <select id="commit-limit" aria-controls="repo-activity">
+      <option value="3">3</option>
+      <option value="5">5</option>
+      <option value="10">10</option>
+    </select>
+  </p>
+
+  <repo-activity id="repo-activity" repo={repoName} limit="5">
+    <p>Turn on JavaScript to see the latest commits here, or <a href={repoUrl}>browse the {title} repository on GitHub</a>.</p>
+  </repo-activity>
+
+  <script is:inline src={url("repo-activity.js")} defer></script>
+</section>

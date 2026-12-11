@@ -14,7 +14,7 @@ const links = [
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 const home = url("");
 
-function currentState(href) {
+function currentState(href: string) {
   if (current === href) return "page"; // this exact page
   if (href !== home && current.startsWith(href)) return "true"; // a page inside this section
   return undefined;

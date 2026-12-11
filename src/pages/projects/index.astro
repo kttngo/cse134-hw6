@@ -1,0 +1,17 @@
+---
+// Projects index (built to /projects/)
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Projects" description="Projects by Katie Ngo: what I worked on, how we solved the problem, and the results.">
+  <h1>Projects</h1>
+  <p>Select a project to see what I worked on, how we solved the problem, and the result.</p>
+
+  <section class="card-grid" aria-label="All projects">
+    {projects.map((project) => <ProjectCard project={project} headingLevel={2} />)}
+  </section>
+</BaseLayout>

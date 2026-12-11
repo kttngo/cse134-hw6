@@ -1,0 +1,54 @@
+---
+// Project detail template (built to /projects/<file-name>/)
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RepoActivity from "../../components/RepoActivity.astro";
+import { url } from "../../utils/url.js";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, summary, role, stack, timeline, image, imageAlt, imageWidth, imageHeight, repo } = project.data;
+const { Content } = await render(project);
+const indexHref = url("projects/");
+---
+
+<BaseLayout title={title} description={summary}>
+  <p class="back-link"><a href={indexHref}>&larr; All projects</a></p>
+
+  <article class="project-detail" aria-labelledby="project-title">
+    <h1 id="project-title">{title}</h1>
+    <p>{summary}</p>
+
+    <dl class="project-meta">
+      <dt>Role</dt>
+      <dd>{role}</dd>
+      <dt>Stack</dt>
+      <dd>{stack.join(", ")}</dd>
+      <dt>Timeline</dt>
+      <dd>{timeline}</dd>
+      {repo && (
+        <>
+          <dt>Code</dt>
+          <dd><a href={repo}>{title} on GitHub</a></dd>
+        </>
+      )}
+    </dl>
+
+    {image && (
+      <img src={url(image)} alt={imageAlt ?? ""} width={imageWidth} height={imageHeight}>
+    )}
+
+    <Content />
+  </article>
+
+  {repo && <RepoActivity repoUrl={repo} title={title} />}
+
+  <p class="back-link"><a href={indexHref}>&larr; Back to all projects</a></p>
+</BaseLayout>

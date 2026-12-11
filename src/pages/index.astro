@@ -1,7 +1,12 @@
 ---
 // Home page (built to /)
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import { url } from "../utils/url.js";
+
+const featured = (await getCollection("projects", ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout description="Katie Ngo is a Mathematics-Computer Science student at UC San Diego looking for machine learning opportunities. See her projects and get in touch.">
@@ -10,8 +15,8 @@ import { url } from "../utils/url.js";
     <img src={url("images/profile.png")} alt="Portrait of Katie Ngo" width="250" height="250">
     <div class="intro-text">
       <p>
-        I'm a <strong>Mathematics-Computer Science</strong> student at <strong>UC San Diego</strong> who builds
-        <em>websites and applications</em>. I'm looking for job opportunities in machine learning, software engineering, or research.
+        I'm a <strong>Mathematics-Computer Science</strong> student at <strong>UC San Diego</strong> who builds <em>websites and applications</em>.
+        I'm looking for job opportunities in machine learning, software engineering, or research.
       </p>
       <ul class="cta-links">
         <li><a href={url("projects/")}>See my projects</a></li>
@@ -23,18 +28,7 @@ import { url } from "../utils/url.js";
   <section class="card-grid" aria-labelledby="featured-projects">
     <h2 id="featured-projects">Featured Projects</h2>
 
-    <project-card>
-      <h3>Manta Issue Tracker</h3>
-      <p>Built a command-line <i>issue tracker</i> that helps developers manage project tasks and lets AI agents create, track, and resolve issues directly within their projects.</p>
-      <p>Built with <span class="tech-stack">JavaScript</span></p>
-      <p><a href={url("projects/#project-one")}>Read more about Manta</a></p>
-    </project-card>
-
-    <project-card>
-      <h3>Modeling Reddit Post Popularity</h3>
-      <p>Developed a Python-based data science project to analyze Reddit post features and build predictive models to estimate post popularity and identify the factors that drive user engagement.</p>
-      <p>Built with <span class="tech-stack">Python</span></p>
-      <p><a href={url("projects/#project-two")}>Read more about the Reddit project</a></p>
-    </project-card>
+    {featured.map((project) => <ProjectCard project={project} headingLevel={3} />)}
+    <p class="see-all"><a href={url("projects/")}>See all projects</a></p>
   </section>
 </BaseLayout>

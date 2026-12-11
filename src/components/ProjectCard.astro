@@ -1,0 +1,25 @@
+---
+// ProjectCard.astro: project summary card used on /projects/ and the home page
+import type { CollectionEntry } from "astro:content";
+import { url } from "../utils/url.js";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  headingLevel?: 2 | 3;
+}
+
+const { project, headingLevel = 2 } = Astro.props;
+const { title, summary, stack } = project.data;
+const href = url(`projects/${project.id}/`);
+const Heading = headingLevel === 3 ? "h3" : "h2";
+---
+
+<project-card>
+  <article aria-labelledby={`card-${project.id}`}>
+    <Heading id={`card-${project.id}`}><a href={href}>{title}</a></Heading>
+    <p>{summary}</p>
+    <ul class="tags" aria-label="Built with">
+      {stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+  </article>
+</project-card>
